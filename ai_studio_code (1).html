@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKarya — Jasa Pengembang Web & Aplikasi Modern</title>
+  <style>
+    :root {
+      --bg-body: #f3f4f6;
+      --bg-header: rgba(255, 255, 255, 0.95);
+      --bg-hero: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+      --bg-card: #ffffff;
+      --bg-promo: rgba(255, 255, 255, 0.12);
+      --bg-badge: #d1fae5;
+      --bg-input: #f3f4f6;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-hero: #ffffff;
+      --text-hero-muted: #d1fae5;
+      --text-badge: #065f46;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --cta-bg: #ffffff;
+      --cta-text: #022c22;
+      --border-color: #e5e7eb;
+      --shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.08);
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg-body: #111827;
+      --bg-header: rgba(17, 24, 39, 0.95);
+      --bg-hero: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+      --bg-card: #1f2937;
+      --bg-promo: rgba(255, 255, 255, 0.08);
+      --bg-badge: #065f46;
+      --bg-input: #111827;
+      --text-main: #f3f4f6;
+      --text-muted: #d1d5db;
+      --text-hero: #f9fafb;
+      --text-hero-muted: #d1fae5;
+      --text-badge: #d1fae5;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --cta-bg: #10b981;
+      --cta-text: #022c22;
+      --border-color: #374151;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* (1) Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* (2) Hero */
+    #hero {
+      background: var(--bg-hero);
+      color: var(--text-hero);
+      padding: 72px 0;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-hero-muted);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .promo-box {
+      background: var(--bg-promo);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    .promo-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .countdown-timer {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      background: rgba(2, 44, 34, 0.55);
+      padding: 6px 12px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .time-unit span {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .time-unit small {
+      font-size: 0.72rem;
+      color: #d1fae5;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .hero-placeholder {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #d1fae5;
+    }
+
+    .hero-placeholder strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Section Umum */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Grid & Kartu */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .kartu {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #keunggulan .kartu {
+      box-shadow: 0 12px 28px -6px rgba(6, 78, 59, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark-mode #keunggulan .kartu {
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    .kartu:hover {
+      transform: translateY(-4px);
+    }
+
+    .kartu h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .kartu p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--bg-badge);
+      color: var(--text-badge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+    }
+
+    /* (4) Harga */
+    .badge-contoh {
+      display: inline-block;
+      background-color: var(--bg-badge);
+      color: var(--text-badge);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .harga-nominal {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 16px;
+    }
+
+    .fitur-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .fitur-list li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .fitur-list li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 12px 16px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* (5) Testimoni */
+    .quote-text {
+      font-style: italic;
+      margin-bottom: 18px;
+      color: var(--text-main) !important;
+    }
+
+    .client-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-badge);
+      color: var(--text-badge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .client-name {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .client-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* (6) Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal Simulasi Pemesanan */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .confirm-box {
+      display: none;
+      background-color: var(--bg-badge);
+      color: var(--text-badge);
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .confirm-box.active {
+      display: block;
+    }
+
+    .confirm-box h4 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    /* Responsif Tablet & HP */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #hero {
+        padding: 48px 0;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .header-inner {
+        justify-content: space-between;
+      }
+
+      .nav-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Susun kartu jadi satu kolom di layar di bawah 600px */
+    @media (max-width: 599px) {
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- (1) Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#hero" class="brand">DevKarya</a>
+      <div class="nav-group">
+        <nav aria-label="Navigasi utama">
+          <a href="#keunggulan">Keunggulan</a>
+          <a href="#harga">Harga</a>
+          <a href="#testimoni">Testimoni</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti mode terang atau gelap">
+          Mode Gelap
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- (2) Hero -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Website Modern &amp; Cepat untuk UMKM dan Instansi</h1>
+        <p>DevKarya membantu usaha dan lembaga Anda tampil lebih profesional melalui landing page, web profil, dan aplikasi web yang rapi serta mudah diakses.</p>
+
+        <!-- (c) Hitung mundur promo dinamis 3 hari -->
+        <div class="promo-box" aria-live="polite">
+          <div class="promo-label">Promo Diskon Pengembangan Berakhir Dalam:</div>
+          <div class="countdown-timer" id="countdown">
+            <div class="time-unit"><span id="cd-days">03</span><small>Hari</small></div>
+            <div class="time-unit"><span id="cd-hours">00</span><small>Jam</small></div>
+            <div class="time-unit"><span id="cd-minutes">00</span><small>Menit</small></div>
+            <div class="time-unit"><span id="cd-seconds">00</span><small>Detik</small></div>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="btn-primary open-order-modal">Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="hero-placeholder" aria-label="Kotak placeholder pratinjau website">
+        <strong>[ Kotak Placeholder Pratinjau ]</strong>
+        <span>Area visual tampilan website responsif untuk layar desktop dan ponsel.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- (3) Keunggulan -->
+  <section id="keunggulan">
+    <div class="container">
+      <div class="section-header">
+        <h2>Keunggulan DevKarya</h2>
+        <p>Dibangun dengan standar pengembangan modern agar website Anda nyaman digunakan oleh pengunjung.</p>
+      </div>
+      <div class="grid-3">
+        <article class="kartu">
+          <div>
+            <div class="icon-box">01</div>
+            <h3>Desain Responsif</h3>
+            <p>Tampilan otomatis menyesuaikan layar HP, tablet, maupun laptop agar pengunjung tetap nyaman membaca informasi.</p>
+          </div>
+        </article>
+        <article class="kartu">
+          <div>
+            <div class="icon-box">02</div>
+            <h3>Kode Bersih</h3>
+            <p>Struktur kode tertata rapi, ringan dijalankan, dan mudah dirawat untuk pengembangan fitur lanjutan di masa depan.</p>
+          </div>
+        </article>
+        <article class="kartu">
+          <div>
+            <div class="icon-box">03</div>
+            <h3>Pengerjaan Cepat</h3>
+            <p>Alur pengerjaan terstruktur dengan revisi terarah sehingga website Anda bisa segera online tepat waktu.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- (4) Harga -->
+  <section id="harga">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pilihan Paket Layanan</h2>
+        <p>Transparansi estimasi biaya pembuatan website sesuai kebutuhan bisnis atau instansi Anda.</p>
+      </div>
+      <div class="grid-3">
+        <article class="kartu">
+          <div>
+            <span class="badge-contoh">Contoh</span>
+            <h3>Landing Page</h3>
+            <div class="harga-nominal">Rp500.000</div>
+            <ul class="fitur-list">
+              <li>1 halaman promosi terfokus</li>
+              <li>Desain responsif HP &amp; laptop</li>
+              <li>Formulir kontak simulasi</li>
+              <li>Revisi terarah</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline open-order-modal" data-paket="Landing Page">Pilih Paket Ini</button>
+        </article>
+
+        <article class="kartu">
+          <div>
+            <span class="badge-contoh">Contoh</span>
+            <h3>Web Profil</h3>
+            <div class="harga-nominal">Rp1.200.000</div>
+            <ul class="fitur-list">
+              <li>Hingga 5 halaman profil usaha/instansi</li>
+              <li>Desain responsif &amp; navigasi rapi</li>
+              <li>Galeri layanan atau portofolio</li>
+              <li>Revisi terarah</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline open-order-modal" data-paket="Web Profil">Pilih Paket Ini</button>
+        </article>
+
+        <article class="kartu">
+          <div>
+            <span class="badge-contoh">Contoh</span>
+            <h3>Web Aplikasi</h3>
+            <div class="harga-nominal">Rp2.500.000</div>
+            <ul class="fitur-list">
+              <li>Sistem web kustom sesuai alur kerja</li>
+              <li>Pengelolaan data interaktif</li>
+              <li>Antarmuka modern &amp; cepat diakses</li>
+              <li>Revisi terarah</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline open-order-modal" data-paket="Web Aplikasi">Pilih Paket Ini</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- (5) Testimoni -->
+  <section id="testimoni">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kata Klien Kami</h2>
+        <p>Gambaran pengalaman penggunaan layanan pembuatan website di DevKarya.</p>
+      </div>
+      <div class="grid-2">
+        <article class="kartu">
+          <div>
+            <span class="badge-contoh">Contoh</span>
+            <p class="quote-text">"Website usaha kami jadi terlihat jauh lebih rapi di HP maupun laptop. Proses revisinya juga jelas dan cepat dipahami."</p>
+          </div>
+          <div class="client-meta">
+            <div class="avatar-placeholder">AN</div>
+            <div>
+              <div class="client-name">Andi Nugroho</div>
+              <div class="client-role">Pemilik UMKM Kuliner (Contoh Klien)</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kartu">
+          <div>
+            <span class="badge-contoh">Contoh</span>
+            <p class="quote-text">"Halaman profil sekolah kini lebih ringan saat dibuka wali murid dan informasinya tertata dengan sangat baik."</p>
+          </div>
+          <div class="client-meta">
+            <div class="avatar-placeholder">SR</div>
+            <div>
+              <div class="client-name">Siti Rahmawati</div>
+              <div class="client-role">Staf Administrasi Sekolah (Contoh Klien)</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- (6) Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 DevKarya. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- (a) Modal Formulir Pesanan Simulasi -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Formulir Simulasi Pesanan</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="namaPemesan">Nama Lengkap / Instansi</label>
+          <input type="text" id="namaPemesan" placeholder="Contoh: Budi Santoso / Toko Maju" required>
+        </div>
+        <div class="form-group">
+          <label for="jumlahProyek">Jumlah Halaman / Proyek</label>
+          <input type="number" id="jumlahProyek" min="1" value="1" required>
+        </div>
+        <div class="form-group">
+          <label for="catatanProyek">Catatan Kebutuhan</label>
+          <textarea id="catatanProyek" rows="3" placeholder="Tuliskan jenis website atau fitur yang diinginkan..." required></textarea>
+        </div>
+        <button type="submit" class="btn-outline">Kirim Simulasi Pesanan</button>
+      </form>
+
+      <div class="confirm-box" id="orderConfirmation">
+        <h4>Simulasi Pesanan Diterima</h4>
+        <p id="confirmMessage"></p>
+        <br>
+        <button type="button" class="btn-outline" id="resetModalBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // (a) Interaksi Modal Formulir Simulasi
+      const orderModal = document.getElementById('orderModal');
+      const openModalButtons = document.querySelectorAll('.open-order-modal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const resetModalBtn = document.getElementById('resetModalBtn');
+      const orderForm = document.getElementById('orderForm');
+      const orderConfirmation = document.getElementById('orderConfirmation');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const catatanInput = document.getElementById('catatanProyek');
+
+      function openModal(paket) {
+        orderForm.style.display = 'block';
+        orderConfirmation.classList.remove('active');
+        if (paket) {
+          catatanInput.value = 'Saya tertarik membuat ' + paket + '.';
+        }
+        orderModal.classList.add('active');
+      }
+
+      function closeModal() {
+        orderModal.classList.remove('active');
+      }
+
+      openModalButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const paket = btn.getAttribute('data-paket');
+          openModal(paket);
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      resetModalBtn.addEventListener('click', function () {
+        orderForm.reset();
+        closeModal();
+      });
+
+      orderModal.addEventListener('click', function (e) {
+        if (e.target === orderModal) {
+          closeModal();
+        }
+      });
+
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nama = document.getElementById('namaPemesan').value.trim();
+        const jumlah = document.getElementById('jumlahProyek').value.trim();
+        const catatan = catatanInput.value.trim();
+
+        confirmMessage.textContent =
+          'Terima kasih, ' + nama + '. Simulasi pesanan untuk ' + jumlah +
+          ' halaman/proyek dengan catatan "' + catatan + '" telah tercatat di layar.';
+
+        orderForm.style.display = 'none';
+        orderConfirmation.classList.add('active');
+      });
+
+      // (b) Tombol Mode Terang / Gelap
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', function () {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        themeToggle.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      });
+
+      // (c) Hitung Mundur Promo Dinamis (Otomatis 3 Hari Sejak Halaman Dibuka)
+      const durasiTigaHariMs = 3 * 24 * 60 * 60 * 1000;
+      const targetWaktu = Date.now() + durasiTigaHariMs;
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function pad(angka) {
+        return angka < 10 ? '0' + angka : String(angka);
+      }
+
+      function updateCountdown() {
+        const sisa = Math.max(0, targetWaktu - Date.now());
+        const hari = Math.floor(sisa / (1000 * 60 * 60 * 24));
+        const jam = Math.floor((sisa / (1000 * 60 * 60)) % 24);
+        const menit = Math.floor((sisa / (1000 * 60)) % 60);
+        const detik = Math.floor((sisa / 1000) % 60);
+
+        elDays.textContent = pad(hari);
+        elHours.textContent = pad(jam);
+        elMinutes.textContent = pad(menit);
+        elSeconds.textContent = pad(detik);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
